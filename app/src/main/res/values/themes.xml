@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.SandGuard" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window_background</item>
+    </style>
+
+    <!-- The first frame: the shield on the brand's ground, no spinner. Loading
+         profiles takes no time worth reporting. -->
+    <style name="Theme.SandGuard.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_shield</item>
+        <item name="postSplashScreenTheme">@style/Theme.SandGuard</item>
+    </style>
+
+    <!-- The notification's tap target draws nothing: it hands a window back and
+         finishes, so it must not flash a screen of its own on the way. -->
+    <style name="Theme.SandGuard.Invisible" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:backgroundDimEnabled">false</item>
+    </style>
+</resources>

@@ -1,0 +1,75 @@
+# The app.
+#
+# Generated with XcodeGen rather than committed as a .xcodeproj: a pbxproj is
+# not reviewable, and this file says the same thing in forty lines.
+name: SandGuard
+
+options:
+  bundleIdPrefix: com.genivibe.apps
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+
+packages:
+  SandGuardCore:
+    path: ../SandGuardCore
+
+targets:
+  SandGuard:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: Screens
+      - path: Session
+      - path: Stores
+      - path: Security
+      - path: Web
+      # The proxy wiring, shared with the spike so there is one copy of it.
+      - path: ../ProxySpike
+      - path: Resources
+        buildPhase: resources
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: sandguard
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        # An internal host is not on the public web and has no certificate
+        # anybody would trust; refusing to load it would defeat the app.
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+        NSFaceIDUsageDescription: Unlocks your saved logins so they can be filled in.
+        CFBundleURLTypes:
+          - CFBundleURLName: com.genivibe.apps.sandguard
+            CFBundleURLSchemes: [sandguard]
+        # A .conf handed over from Files, Mail, or a share sheet.
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: WireGuard profile
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [public.plain-text, public.data]
+    dependencies:
+      - package: SandGuardCore
+      - framework: Frameworks/SandGuardProxy.xcframework
+        embed: true
+        codeSign: false
+
+  SandGuardTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: SandGuard
+
+schemes:
+  SandGuard:
+    build:
+      targets:
+        SandGuard: all
+        SandGuardTests: [test]
+    test:
+      targets: [SandGuardTests]

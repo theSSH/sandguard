@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!--
+        sandguard is a browser: the pages it opens decide their own scheme, and
+        plain-http intranet hosts behind a WireGuard peer are a normal target.
+        Cleartext is therefore permitted, but every request still travels inside
+        the tunnel - the WebView is pointed at the loopback proxy and refuses to
+        load anything if the proxy override could not be applied.
+    -->
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <!-- The proxy itself is a loopback socket owned by this process. -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">127.0.0.1</domain>
+        <domain includeSubdomains="false">localhost</domain>
+    </domain-config>
+</network-security-config>

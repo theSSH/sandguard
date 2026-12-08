@@ -1,0 +1,58 @@
+# The spike: a WKWebView loading a page through the real tunnel, in a simulator.
+#
+# An app target exists only to host the test bundle - there is no UI to speak
+# of. The point is the test, and the test is the one question a port cannot
+# answer without running: does routing a web view through our own loopback proxy
+# actually work on iOS, with no system VPN in sight.
+#
+# Generated with XcodeGen rather than committed as a .xcodeproj: a pbxproj is
+# not reviewable, and this file says the same thing in twenty lines.
+name: SandGuardSpike
+
+options:
+  bundleIdPrefix: com.genivibe.apps.sandguard
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+
+targets:
+  SandGuardSpike:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      # The proxy wiring the app will use, exercised by the test rather than
+      # copied into it.
+      - path: ../ProxySpike
+    info:
+      path: App/Info.plist
+      properties:
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        # The test peer serves plain http from inside the tunnel, which is the
+        # case sandguard exists for: an internal host that is not on the public
+        # web and has no certificate anybody would trust.
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+    dependencies:
+      # Built by the workflow; see sandguard/docs/ios-port.md.
+      - framework: Frameworks/SandGuardProxy.xcframework
+        embed: true
+        codeSign: false
+
+  SandGuardSpikeTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: SandGuardSpike
+
+schemes:
+  SandGuardSpike:
+    build:
+      targets:
+        SandGuardSpike: all
+        SandGuardSpikeTests: [test]
+    test:
+      targets: [SandGuardSpikeTests]

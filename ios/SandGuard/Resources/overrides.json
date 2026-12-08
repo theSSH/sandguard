@@ -1,0 +1,38 @@
+{
+  "_comment": [
+    "Strings that must read differently on iOS, and nowhere else.",
+    "",
+    "Every entry here is a deliberate difference between the two apps, so the",
+    "list is short on purpose and is what an equivalence review reads. Anything",
+    "not listed is generated from the Android resource unchanged.",
+    "",
+    "Keys the iOS app does not use at all - the notification_* family, because",
+    "iOS has no ongoing notification to put a countdown in - are left generated",
+    "rather than deleted: an unused string costs nothing and a missing one would",
+    "hide the difference."
+  ],
+
+  "error_proxy_unsupported": {
+    "why": "There is no separate WebView to update; the API arrived in iOS 17.",
+    "en": "This iOS version cannot route a web view through the tunnel, so the page was not loaded. iOS 17 or later is required.",
+    "ko": "이 iOS 버전은 웹 뷰를 터널로 보낼 수 없어 페이지를 열지 않았습니다. iOS 17 이상이 필요합니다."
+  },
+
+  "logins_help": {
+    "why": "The keychain is what holds them here, and the check is Face ID.",
+    "en": "Held in the keychain and kept on this device only. One check fills them for the session.",
+    "ko": "키체인에 이 기기에만 저장됩니다. 세션 화면에서 한 번의 인증으로 채워집니다."
+  },
+
+  "autofill_sheet_help": {
+    "why": "Face ID or a passcode, not a fingerprint.",
+    "en": "It still asks you to authenticate",
+    "ko": "인증은 여전히 필요합니다"
+  },
+
+  "fill_sheet_subtitle": {
+    "why": "The Korean text names a fingerprint; the English already does not.",
+    "en": "Authenticate and this fills the form and submits it",
+    "ko": "인증하면 바로 채우고 제출합니다"
+  }
+}

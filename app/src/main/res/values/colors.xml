@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The splash's ground and mark, kept here so the window can be painted
+         before any Compose theme exists. Values match Theme.kt. -->
+    <color name="splash_background">#0E1116</color>
+    <color name="splash_icon">#2FB6A6</color>
+    <!-- What a window is painted before Compose draws; per theme. -->
+    <color name="window_background">#F4F6F8</color>
+</resources>

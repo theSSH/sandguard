@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:name=".SandGuardApp"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SandGuard">
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.SandGuard.Splash"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- sandguard://import?conf=... adds an external profile. -->
+            <intent-filter android:autoVerify="false">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="sandguard" android:host="import" />
+            </intent-filter>
+
+            <!-- Opening a .conf from a file manager, Drive, or a mail attachment. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="application/octet-stream" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+
+            <!-- Sharing a profile's text straight into the app. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+                <data android:mimeType="application/octet-stream" />
+            </intent-filter>
+        </activity>
+
+        <!--
+            sandguard://open?url=...&profile=...&timeout=...
+
+            documentLaunchMode="always": a link that arrives while someone is
+            already browsing opens its own window instead of replacing the page
+            they were reading. Each window is its own task in recents, the way a
+            browser's windows are; autoRemoveFromRecents clears the card when the
+            session ends, because a finished session cannot be resumed.
+            (It replaces launchMode="singleTask", which is what made every link
+            land in the one window - documentLaunchMode is ignored under it.)
+
+            adjustResize, said out loud: left unspecified the system settles on
+            pan, and panning cannot help a page whose fields are its own to
+            scroll - the keyboard just covers the bottom of the WebView and the
+            page never learns it has less room. Resizing shrinks the window, so
+            the page can scroll a field out from under the keyboard.
+        -->
+        <activity
+            android:name=".ui.SessionActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="true"
+            android:label="@string/session_title"
+            android:taskAffinity="com.genivibe.apps.sandguard.session"
+            android:windowSoftInputMode="adjustResize"
+            android:documentLaunchMode="always"
+            android:autoRemoveFromRecents="true">
+            <intent-filter android:autoVerify="false">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="sandguard" android:host="open" />
+            </intent-filter>
+        </activity>
+
+        <!--
+            Where the session notification's tap lands. It draws nothing: it
+            brings the window's task back to the front and finishes. A window
+            cannot be launched into directly, because documentLaunchMode="always"
+            would open an empty second one instead of returning to the page.
+        -->
+        <activity
+            android:name=".ui.WindowSwitchActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SandGuard.Invisible" />
+
+        <service
+            android:name=".tunnel.TunnelService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+    </application>
+</manifest>
