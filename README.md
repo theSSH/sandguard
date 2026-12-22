@@ -134,3 +134,9 @@ See [`docs/RUNNING.md`](docs/RUNNING.md) to run a full end-to-end session agains
 - **Separate cookie jar.** Cookies and logins in Chrome/Safari do not carry over into `sandguard`.
 - **TCP-only proxy.** The loopback proxy carries TCP; UDP (e.g., WebRTC or QUIC) is not proxied, and Chromium falls back to TCP when proxied.
 - **On-demand exit-IP check.** The exit-IP badge contacts `api.ipify.org` **through the tunnel**, and only when explicitly tapped.
+
+---
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
